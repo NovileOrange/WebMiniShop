@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Outlet } from 'react-router';
+import { Toasts } from '@/components/common/Toasts';
 import { useUiStore } from '@/stores/uiStore';
 import { Navbar } from './Navbar';
 
@@ -22,6 +23,7 @@ export function AppLayout() {
       <footer className="border-top py-3 text-center text-body-secondary small">
         Mini-Shop
       </footer>
+      <Toasts />
     </div>
   );
 }

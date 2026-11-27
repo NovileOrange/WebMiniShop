@@ -3,7 +3,9 @@ import { isNotFoundError } from '@/api/httpClient';
 import { EmptyState } from '@/components/common/EmptyState';
 import { ErrorMessage } from '@/components/common/ErrorMessage';
 import { Loader } from '@/components/common/Loader';
+import { AddToCartButton } from '@/components/products/AddToCartButton';
 import { CategoryChip } from '@/components/products/CategoryChip';
+import { FavoriteButton } from '@/components/products/FavoriteButton';
 import { PriceTag } from '@/components/products/PriceTag';
 import { StockBadge } from '@/components/products/StockBadge';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
@@ -73,6 +75,11 @@ export function ProductDetailsPage() {
           <p className="mb-3">
             <StockBadge stock={product.stock} />
           </p>
+
+          <div className="d-flex flex-wrap gap-2">
+            <AddToCartButton product={product} />
+            <FavoriteButton productId={product.id} title={product.title} withLabel />
+          </div>
         </div>
       </div>
     </>

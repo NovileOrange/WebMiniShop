@@ -1,8 +1,12 @@
 import { Link, NavLink } from 'react-router';
+import { selectCartCount, useCartStore } from '@/stores/cartStore';
+import { selectFavoritesCount, useFavoritesStore } from '@/stores/favoritesStore';
 import { useUiStore } from '@/stores/uiStore';
 import { HeaderSearch } from './HeaderSearch';
 
 export function Navbar() {
+  const cartCount = useCartStore(selectCartCount);
+  const favoritesCount = useFavoritesStore(selectFavoritesCount);
   const theme = useUiStore((s) => s.theme);
   const toggleTheme = useUiStore((s) => s.toggleTheme);
 
@@ -20,6 +24,14 @@ export function Navbar() {
         <div className="d-flex flex-wrap align-items-center gap-3 ms-auto">
           <NavLink to="/products" className="nav-link p-0">
             Каталог
+          </NavLink>
+          <NavLink to="/favorites" className="nav-link p-0">
+            Обране
+            {favoritesCount > 0 && <span className="badge text-bg-danger ms-1">{favoritesCount}</span>}
+          </NavLink>
+          <NavLink to="/cart" className="nav-link p-0">
+            Кошик
+            {cartCount > 0 && <span className="badge text-bg-primary ms-1">{cartCount}</span>}
           </NavLink>
           <button
             type="button"

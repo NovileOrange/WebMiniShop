@@ -1,6 +1,8 @@
 import { Link } from 'react-router';
 import type { Product } from '@/models/product';
 import { formatCategory } from '@/utils/format';
+import { AddToCartButton } from './AddToCartButton';
+import { FavoriteButton } from './FavoriteButton';
 import { PriceTag } from './PriceTag';
 
 interface ProductCardProps {
@@ -28,6 +30,10 @@ export function ProductCard({ product }: ProductCardProps) {
         </h3>
         <div className="mt-auto">
           <PriceTag product={product} className="mb-2" />
+          <div className="d-flex gap-2">
+            <AddToCartButton product={product} compact className="flex-grow-1" />
+            <FavoriteButton productId={product.id} title={product.title} />
+          </div>
         </div>
       </div>
     </article>
