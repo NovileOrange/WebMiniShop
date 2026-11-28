@@ -1,14 +1,23 @@
-import { Link, NavLink } from 'react-router';
+import { Link, NavLink, useNavigate } from 'react-router';
+import { useAuthStore } from '@/stores/authStore';
 import { selectCartCount, useCartStore } from '@/stores/cartStore';
 import { selectFavoritesCount, useFavoritesStore } from '@/stores/favoritesStore';
 import { useUiStore } from '@/stores/uiStore';
 import { HeaderSearch } from './HeaderSearch';
 
 export function Navbar() {
+  const navigate = useNavigate();
   const cartCount = useCartStore(selectCartCount);
   const favoritesCount = useFavoritesStore(selectFavoritesCount);
   const theme = useUiStore((s) => s.theme);
   const toggleTheme = useUiStore((s) => s.toggleTheme);
+  const user = useAuthStore((s) => s.user);
+  const logout = useAuthStore((s) => s.logout);
+
+  function handleLogout() {
+    navigate('/');
+    logout();
+  }
 
   return (
     <nav className="navbar border-bottom bg-body" aria-label="Головна навігація">
@@ -33,6 +42,18 @@ export function Navbar() {
             Кошик
             {cartCount > 0 && <span className="badge text-bg-primary ms-1">{cartCount}</span>}
           </NavLink>
+          {user ? (
+            <>
+              <span className="small text-body-secondary">{user.firstName}</span>
+              <button type="button" className="btn btn-outline-secondary btn-sm" onClick={handleLogout}>
+                Вийти
+              </button>
+            </>
+          ) : (
+            <NavLink to="/login" className="nav-link p-0">
+              Увійти
+            </NavLink>
+          )}
           <button
             type="button"
             className="btn btn-outline-secondary btn-sm"

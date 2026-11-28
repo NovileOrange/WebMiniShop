@@ -22,3 +22,22 @@ export interface CategoryDto {
   name: string;
   url: string;
 }
+
+export interface LoginResponseDto {
+  id: number;
+  username: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  image: string;
+  accessToken: string;
+}
+
+export interface CartDto {
+  id: number;
+  userId: number;
+  total: number;
+  discountedTotal: number;
+  totalProducts: number;
+  totalQuantity: number;
+}
