@@ -7,9 +7,11 @@ import { AddToCartButton } from '@/components/products/AddToCartButton';
 import { CategoryChip } from '@/components/products/CategoryChip';
 import { FavoriteButton } from '@/components/products/FavoriteButton';
 import { PriceTag } from '@/components/products/PriceTag';
+import { SimilarProducts } from '@/components/products/SimilarProducts';
 import { StockBadge } from '@/components/products/StockBadge';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
 import { useProduct } from '@/hooks/useProduct';
+import { useSimilarProducts } from '@/hooks/useSimilarProducts';
 
 const backToCatalog = (
   <Link to="/products" className="btn btn-primary">
@@ -21,6 +23,7 @@ export function ProductDetailsPage() {
   const { id } = useParams();
   const productId = Number(id);
   const query = useProduct(productId);
+  const similar = useSimilarProducts(query.data?.category, productId);
   useDocumentTitle(query.data?.title ?? 'Товар');
 
   if (!Number.isInteger(productId) || productId <= 0) {
@@ -82,6 +85,7 @@ export function ProductDetailsPage() {
           </div>
         </div>
       </div>
+      <SimilarProducts query={similar} />
     </>
   );
 }

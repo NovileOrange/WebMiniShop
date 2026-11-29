@@ -1,32 +1,59 @@
 import { createBrowserRouter } from 'react-router';
 import { RequireAuth } from '@/components/auth/RequireAuth';
+import { Loader } from '@/components/common/Loader';
 import { AppLayout } from '@/components/layout/AppLayout';
-import { CartPage } from '@/pages/CartPage';
-import { CheckoutPage } from '@/pages/CheckoutPage';
-import { FavoritesPage } from '@/pages/FavoritesPage';
 import { HomePage } from '@/pages/HomePage';
-import { LoginPage } from '@/pages/LoginPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
-import { ProductDetailsPage } from '@/pages/ProductDetailsPage';
-import { ProductsPage } from '@/pages/ProductsPage';
+import { RouteErrorPage } from '@/pages/RouteErrorPage';
 
 export const router = createBrowserRouter(
   [
     {
       path: '/',
       element: <AppLayout />,
+      errorElement: (
+        <div className="container py-5">
+          <RouteErrorPage />
+        </div>
+      ),
+      hydrateFallbackElement: <Loader />,
       children: [
-        { index: true, element: <HomePage /> },
-        { path: 'products', element: <ProductsPage /> },
-        { path: 'products/:id', element: <ProductDetailsPage /> },
-        { path: 'favorites', element: <FavoritesPage /> },
-        { path: 'cart', element: <CartPage /> },
-        { path: 'login', element: <LoginPage /> },
         {
-          element: <RequireAuth />,
-          children: [{ path: 'checkout', element: <CheckoutPage /> }],
+          errorElement: <RouteErrorPage />,
+          children: [
+            { index: true, element: <HomePage /> },
+            {
+              path: 'products',
+              lazy: async () => ({ Component: (await import('@/pages/ProductsPage')).ProductsPage }),
+            },
+            {
+              path: 'products/:id',
+              lazy: async () => ({ Component: (await import('@/pages/ProductDetailsPage')).ProductDetailsPage }),
+            },
+            {
+              path: 'favorites',
+              lazy: async () => ({ Component: (await import('@/pages/FavoritesPage')).FavoritesPage }),
+            },
+            {
+              path: 'cart',
+              lazy: async () => ({ Component: (await import('@/pages/CartPage')).CartPage }),
+            },
+            {
+              path: 'login',
+              lazy: async () => ({ Component: (await import('@/pages/LoginPage')).LoginPage }),
+            },
+            {
+              element: <RequireAuth />,
+              children: [
+                {
+                  path: 'checkout',
+                  lazy: async () => ({ Component: (await import('@/pages/CheckoutPage')).CheckoutPage }),
+                },
+              ],
+            },
+            { path: '*', element: <NotFoundPage /> },
+          ],
         },
-        { path: '*', element: <NotFoundPage /> },
       ],
     },
   ],
